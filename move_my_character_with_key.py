@@ -14,8 +14,20 @@ character = load_image('animation_sheet.png')
 
 def move_character():
     global frame, fy, cx, cy, dx, dy
+    event = get_events()
 
-
+    for e in event:
+        if e.type == SDL_QUIT:
+            exit()
+        elif e.type == SDL_KEYDOWN:
+            if e.key == SDLK_LEFT:
+                dx -= 1
+                fy = 0
+            elif e.key == SDLK_ESCAPE:
+                exit()
+        elif e.type == SDL_KEYUP:
+            if e.key == SDLK_LEFT:
+                dx += 1
 
 while True:
     clear_canvas()
@@ -23,6 +35,9 @@ while True:
     character.clip_draw(frame * 100, fy, 100, 100, cx, cy)
     move_character()
     update_canvas()
+    cx += dx * 10
+    cy += dy * 10
+    frame = (frame + 1) % 8
     delay(0.05)
 
 close_canvas()
