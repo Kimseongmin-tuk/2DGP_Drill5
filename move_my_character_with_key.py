@@ -28,6 +28,8 @@ def move_character():
                 fy = 100
             elif e.key == SDLK_UP:
                 dy += 1
+            elif e.key == SDLK_DOWN:
+                dy -= 1
             elif e.key == SDLK_ESCAPE:
                 exit()
         elif e.type == SDL_KEYUP:
@@ -37,6 +39,8 @@ def move_character():
                 dx -= 1
             elif e.key == SDLK_UP:
                 dy -= 1
+            elif e.key == SDLK_DOWN:
+                dy += 1
 
 while True:
     clear_canvas()
