@@ -11,10 +11,14 @@ open_canvas(width, height)
 grass = load_image('TUK_GROUND.png')
 character = load_image('animation_sheet.png')
 
+def move_character():
+    global frame, fy, cx, cy
+
 while True:
     clear_canvas()
     grass.draw(width // 2, height // 2)
     character.clip_draw(frame * 100, fy, 100, 100, cx, cy)
+    move_character()
     update_canvas()
     delay(0.05)
 
