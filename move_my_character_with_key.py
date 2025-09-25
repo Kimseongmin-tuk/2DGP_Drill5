@@ -3,7 +3,7 @@ from pico2d import *
 width = 1280
 height = 1024
 frame = 0
-fy = 1 # 1: 오른쪽, 0: 왼쪽
+fy = 100 # 100: 오른쪽, 0: 왼쪽
 cx, cy = width // 2, height // 2
 dx, dy = 0, 0
 
@@ -14,6 +14,7 @@ character = load_image('animation_sheet.png')
 
 def move_character():
     global frame, fy, cx, cy, dx, dy
+
 
 
 while True:
