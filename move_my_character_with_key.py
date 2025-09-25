@@ -5,6 +5,7 @@ height = 1024
 frame = 0
 fy = 1 # 1: 오른쪽, 0: 왼쪽
 cx, cy = width // 2, height // 2
+dx, dy = 0, 0
 
 open_canvas(width, height)
 
@@ -12,7 +13,8 @@ grass = load_image('TUK_GROUND.png')
 character = load_image('animation_sheet.png')
 
 def move_character():
-    global frame, fy, cx, cy
+    global frame, fy, cx, cy, dx, dy
+
 
 while True:
     clear_canvas()
