@@ -1,11 +1,13 @@
 from pico2d import *
 
 width = 1280
-height = 1024
+height = 800
 frame = 0
 fy = 100 # 100: 오른쪽, 0: 왼쪽
 cx, cy = width // 2, height // 2
 dx, dy = 0, 0
+half_w = 50
+half_h = 50
 
 open_canvas(width, height)
 
@@ -50,6 +52,14 @@ while True:
     update_canvas()
     cx += dx * 10
     cy += dy * 10
+    if cx + half_w > width:
+        cx = width - half_w
+    elif cx - half_w < 0:
+        cx = half_w
+    if cy + half_h > height:
+        cy = height - half_h
+    elif cy - half_h < 0:
+        cy = half_h
     frame = (frame + 1) % 8
     delay(0.05)
 
