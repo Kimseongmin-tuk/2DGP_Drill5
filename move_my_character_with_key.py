@@ -1,3 +1,5 @@
+# Drill #5 제출 - 2022184007 김성민
+
 from pico2d import *
 
 width = 1280
